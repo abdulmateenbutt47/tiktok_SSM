@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <title>TikTok SMM Panel - API Interface</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #ff6b6b, #ee5a24);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+
+        .content {
+            padding: 40px;
+        }
+
+        .section {
+            margin-bottom: 40px;
+            padding: 25px;
+            border: 1px solid #e0e0e0;
+            border-radius: 10px;
+            background: #fafafa;
+        }
+
+        .section h2 {
+            color: #333;
+            margin-bottom: 20px;
+            font-size: 1.5em;
+            border-bottom: 2px solid #ff6b6b;
+            padding-bottom: 10px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #555;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #ff6b6b;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #ff6b6b, #ee5a24);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s;
+            margin-right: 10px;
+            margin-bottom: 10px;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, #56ab2f, #a8e6cf);
+        }
+
+        .btn-danger {
+            background: linear-gradient(135deg, #ff416c, #ff4b2b);
+        }
+
+        .status {
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            font-weight: 600;
+        }
+
+        .status.success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .status.error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        .status.info {
+            background: #d1ecf1;
+            color: #0c5460;
+            border: 1px solid #bee5eb;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .account-list {
+            max-height: 200px;
+            overflow-y: auto;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 10px;
+            background: white;
+        }
+
+        .account-item {
+            padding: 8px;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .account-item:last-child {
+            border-bottom: none;
+        }
+
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #ff6b6b;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .stat-number {
+            font-size: 2em;
+            font-weight: bold;
+            color: #ff6b6b;
+        }
+
+        .stat-label {
+            color: #666;
+            margin-top: 5px;
+        }
+
+        @media (max-width: 768px) {
+            .grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .content {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎵 TikTok SMM Panel</h1>
+            <p>API Testing Interface</p>
+        </div>
+
+        <div class="content">
+            <!-- Authentication Section -->
+            <div class="section" id="auth-section">
+                <h2>🔐 Authentication</h2>
+                <div class="grid">
+                    <div>
+                        <h3>Login</h3>
+                        <div class="form-group">
+                            <label for="login-username">Username:</label>
+                            <input type="text" id="login-username" placeholder="Enter username" value="admin">
+                        </div>
+                        <div class="form-group">
+                            <label for="login-password">Password:</label>
+                            <input type="password" id="login-password" placeholder="Enter password" value="admin123">
+                        </div>
+                        <button class="btn btn-secondary" onclick="loginUser()">Login</button>
+                    </div>
+                    <div>
+                        <h3>Default Credentials</h3>
+                        <div style="background: #f8f9fa; padding: 15px; border-radius: 8px; border-left: 4px solid #ff6b6b;">
+                            <p><strong>Username:</strong> admin</p>
+                            <p><strong>Password:</strong> admin123</p>
+                            <p style="font-size: 0.9em; color: #666; margin-top: 10px;">
+                                💡 Use these default credentials to access the system
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div id="auth-status"></div>
+            </div>
+
+            <!-- Account Management Section -->
+            <div class="section hidden" id="account-section">
+                <h2>👤 Account Management</h2>
+                <div class="grid">
+                    <div>
+                        <h3>Add TikTok Account</h3>
+                        <div class="form-group">
+                            <label for="account-username">TikTok Username:</label>
+                            <input type="text" id="account-username" placeholder="Enter TikTok username">
+                        </div>
+                        <div class="form-group">
+                            <label for="tiktok-cookies">TikTok Cookies (JSON):</label>
+                            <textarea id="tiktok-cookies" rows="4" placeholder='{"sessionid": "your_session_id", "tt_chain_token": "your_token", "msToken": "your_ms_token", "ttwid": "your_ttwid"}'></textarea>
+                            <small style="color: #666; font-size: 0.9em;">
+                                💡 <strong>How to get cookies:</strong><br>
+                                1. Open TikTok in browser<br>
+                                2. Login to your account<br>
+                                3. Press F12 → Application → Cookies<br>
+                                4. Copy sessionid, tt_chain_token, msToken, ttwid
+                            </small>
+                        </div>
+                        <div class="form-group">
+                            <label for="tiktok-tokens">TikTok Tokens (JSON, optional):</label>
+                            <textarea id="tiktok-tokens" rows="3" placeholder='{"X-Ladon": "token1", "X-Argus": "token2"}'></textarea>
+                            <small style="color: #666; font-size: 0.9em;">
+                                💡 <strong>Optional:</strong> Advanced tokens for enhanced API access
+                            </small>
+                        </div>
+                        <div class="form-group">
+                            <label for="device-id">Device ID:</label>
+                            <input type="text" id="device-id" placeholder="Enter device ID" value="1234567890">
+                        </div>
+                        <div class="form-group">
+                            <label for="device-type">Device Type:</label>
+                            <input type="text" id="device-type" placeholder="e.g., SM-G973N" value="SM-G973N">
+                        </div>
+                        <button class="btn btn-success" onclick="addAccount()">Add Account</button>
+                        <button class="btn btn-secondary" onclick="listAccounts()">List Accounts</button>
+                    </div>
+                    <div>
+                        <h3>Your TikTok Accounts</h3>
+                        <div id="accounts-list" class="account-list">
+                            <p>No accounts found. Add some accounts first.</p>
+                        </div>
+                    </div>
+                </div>
+                <div id="account-status"></div>
+            </div>
+
+            <!-- Action Section -->
+            <div class="section hidden" id="action-section">
+                <h2>🎯 TikTok Actions</h2>
+                <div class="grid">
+                    <div>
+                        <h3>Action Configuration</h3>
+                        <div class="form-group">
+                            <label for="video-url">Video URL:</label>
+                            <input type="url" id="video-url" placeholder="https://www.tiktok.com/@user/video/1234567890">
+                        </div>
+                        <div class="form-group">
+                            <label for="action-type">Action Type:</label>
+                            <select id="action-type">
+                                <option value="like">Like</option>
+                                <option value="comment">Comment</option>
+                                <option value="follow">Follow</option>
+                                <option value="share">Share</option>
+                            </select>
+                        </div>
+                        <div class="form-group" id="comment-content-group" style="display: none;">
+                            <label for="comment-content">Comment Content:</label>
+                            <textarea id="comment-content" placeholder="Enter your comment" rows="3"></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="action-count">Number of Actions:</label>
+                            <select id="action-count">
+                                <option value="1">1</option>
+                                <option value="5">5</option>
+                                <option value="10">10</option>
+                                <option value="20">20</option>
+                                <option value="50">50</option>
+                                <option value="100">100</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="delay-between">Delay Between Actions (seconds):</label>
+                            <input type="number" id="delay-between" value="5" min="1" max="60">
+                        </div>
+                        <button class="btn btn-success" onclick="performBulkAction()">🚀 Start Bulk Action</button>
+                        <button class="btn btn-secondary" onclick="performSingleAction()">🎯 Single Action</button>
+                    </div>
+                    <div>
+                        <h3>Action Statistics</h3>
+                        <div class="stats">
+                            <div class="stat-card">
+                                <div class="stat-number" id="total-actions">0</div>
+                                <div class="stat-label">Total Actions</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-number" id="successful-actions">0</div>
+                                <div class="stat-label">Successful</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-number" id="failed-actions">0</div>
+                                <div class="stat-label">Failed</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div id="action-status"></div>
+            </div>
+
+            <!-- Job Management Section -->
+            <div class="section hidden" id="job-section">
+                <h2>⚙️ Background Jobs</h2>
+                <div class="grid">
+                    <div>
+                        <h3>Create Background Job</h3>
+                        <div class="form-group">
+                            <label for="job-type">Job Type:</label>
+                            <select id="job-type">
+                                <option value="bulk_like">Bulk Like</option>
+                                <option value="bulk_comment">Bulk Comment</option>
+                                <option value="bulk_follow">Bulk Follow</option>
+                                <option value="bulk_share">Bulk Share</option>
+                            </select>
+                        </div>
+                        <button class="btn btn-success" onclick="createJob()">Create Job</button>
+                        <button class="btn btn-secondary" onclick="listJobs()">List Jobs</button>
+                    </div>
+                    <div>
+                        <h3>Active Jobs</h3>
+                        <div id="jobs-list" class="account-list">
+                            <p>No active jobs found.</p>
+                        </div>
+                    </div>
+                </div>
+                <div id="job-status"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const API_BASE = 'http://localhost:8000/api/v1';
+        let authToken = null;
+        let currentUser = null;
+
+        // Utility functions
+        function showStatus(elementId, message, type = 'info') {
+            const element = document.getElementById(elementId);
+            element.innerHTML = `<div class="status ${type}">${message}</div>`;
+            setTimeout(() => {
+                element.innerHTML = '';
+            }, 5000);
+        }
+
+        function showLoading(button) {
+            const originalText = button.innerHTML;
+            button.innerHTML = '<span class="loading"></span> Loading...';
+            button.disabled = true;
+            return () => {
+                button.innerHTML = originalText;
+                button.disabled = false;
+            };
+        }
+
+        function showSection(sectionId) {
+            document.getElementById(sectionId).classList.remove('hidden');
+        }
+
+        function hideSection(sectionId) {
+            document.getElementById(sectionId).classList.add('hidden');
+        }
+
+        // Authentication functions
+
+        async function loginUser() {
+            const username = document.getElementById('login-username').value;
+            const password = document.getElementById('login-password').value;
+
+            if (!username || !password) {
+                showStatus('auth-status', 'Please fill in all fields', 'error');
+                return;
+            }
+
+            try {
+                const response = await fetch(`${API_BASE}/auth/login`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        username,
+                        password
+                    })
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    authToken = data.access_token;
+                    currentUser = username;
+                    showStatus('auth-status', 'Login successful!', 'success');
+                    
+                    // Show other sections
+                    showSection('account-section');
+                    showSection('action-section');
+                    showSection('job-section');
+                    
+                    // Load initial data
+                    listAccounts();
+                    listJobs();
+                } else {
+                    showStatus('auth-status', `Login failed: ${data.detail}`, 'error');
+                }
+            } catch (error) {
+                showStatus('auth-status', `Error: ${error.message}`, 'error');
+            }
+        }
+
+        // Account management functions
+        async function addAccount() {
+            const username = document.getElementById('account-username').value;
+            const cookiesInput = document.getElementById('tiktok-cookies').value;
+            const tokensInput = document.getElementById('tiktok-tokens').value;
+            const deviceId = document.getElementById('device-id').value;
+            const deviceType = document.getElementById('device-type').value;
+
+            if (!username || !cookiesInput) {
+                showStatus('account-status', 'Please fill in username and TikTok cookies', 'error');
+                return;
+            }
+
+            // Parse cookies JSON
+            let cookies = {};
+            try {
+                cookies = JSON.parse(cookiesInput);
+            } catch (error) {
+                showStatus('account-status', 'Invalid JSON format for cookies', 'error');
+                return;
+            }
+
+            // Parse tokens JSON (optional)
+            let tokens = {};
+            if (tokensInput) {
+                try {
+                    tokens = JSON.parse(tokensInput);
+                } catch (error) {
+                    showStatus('account-status', 'Invalid JSON format for tokens', 'error');
+                    return;
+                }
+            }
+
+            try {
+                const response = await fetch(`${API_BASE}/accounts/`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${authToken}`
+                    },
+                    body: JSON.stringify({
+                        username,
+                        cookies: cookies,
+                        tokens: tokens,
+                        device_id: deviceId,
+                        device_type: deviceType
+                    })
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    showStatus('account-status', 'Account added successfully!', 'success');
+                    document.getElementById('account-username').value = '';
+                    document.getElementById('tiktok-cookies').value = '';
+                    document.getElementById('tiktok-tokens').value = '';
+                    document.getElementById('device-id').value = '';
+                    listAccounts();
+                } else {
+                    showStatus('account-status', `Failed to add account: ${data.detail}`, 'error');
+                }
+            } catch (error) {
+                showStatus('account-status', `Error: ${error.message}`, 'error');
+            }
+        }
+
+        async function listAccounts() {
+            try {
+                const response = await fetch(`${API_BASE}/accounts/`, {
+                    headers: {
+                        'Authorization': `Bearer ${authToken}`
+                    }
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    const accountsList = document.getElementById('accounts-list');
+                    if (data.length === 0) {
+                        accountsList.innerHTML = '<p>No accounts found. Add some accounts first.</p>';
+                    } else {
+                        accountsList.innerHTML = data.map(account => `
+                            <div class="account-item">
+                                <span>@${account.username}</span>
+                                <span style="color: ${account.is_active ? 'green' : 'red'}">
+                                    ${account.is_active ? 'Active' : 'Inactive'}
+                                </span>
+                            </div>
+                        `).join('');
+                    }
+                } else {
+                    showStatus('account-status', `Failed to load accounts: ${data.detail}`, 'error');
+                }
+            } catch (error) {
+                showStatus('account-status', `Error: ${error.message}`, 'error');
+            }
+        }
+
+        // Action functions
+        function toggleCommentField() {
+            const actionType = document.getElementById('action-type').value;
+            const commentGroup = document.getElementById('comment-content-group');
+            
+            if (actionType === 'comment') {
+                commentGroup.style.display = 'block';
+            } else {
+                commentGroup.style.display = 'none';
+            }
+        }
+
+        async function performSingleAction() {
+            const videoUrl = document.getElementById('video-url').value;
+            const actionType = document.getElementById('action-type').value;
+            const content = document.getElementById('comment-content').value;
+
+            if (!videoUrl) {
+                showStatus('action-status', 'Please enter a video URL', 'error');
+                return;
+            }
+
+            if (actionType === 'comment' && !content) {
+                showStatus('action-status', 'Please enter comment content', 'error');
+                return;
+            }
+
+            try {
+                const response = await fetch(`${API_BASE}/actions/single`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${authToken}`
+                    },
+                    body: JSON.stringify({
+                        action_type: actionType,
+                        target_url: videoUrl,
+                        content: actionType === 'comment' ? content : null
+                    })
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    showStatus('action-status', `Single ${actionType} action completed!`, 'success');
+                } else {
+                    showStatus('action-status', `Action failed: ${data.detail}`, 'error');
+                }
+            } catch (error) {
+                showStatus('action-status', `Error: ${error.message}`, 'error');
+            }
+        }
+
+        async function performBulkAction() {
+            const videoUrl = document.getElementById('video-url').value;
+            const actionType = document.getElementById('action-type').value;
+            const actionCount = parseInt(document.getElementById('action-count').value);
+            const delayBetween = parseInt(document.getElementById('delay-between').value);
+            const content = document.getElementById('comment-content').value;
+
+            if (!videoUrl) {
+                showStatus('action-status', 'Please enter a video URL', 'error');
+                return;
+            }
+
+            if (actionType === 'comment' && !content) {
+                showStatus('action-status', 'Please enter comment content', 'error');
+                return;
+            }
+
+            try {
+                const response = await fetch(`${API_BASE}/actions/bulk`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${authToken}`
+                    },
+                    body: JSON.stringify({
+                        action_type: actionType,
+                        target_urls: [videoUrl],
+                        content: actionType === 'comment' ? content : null,
+                        delay_between_actions: delayBetween,
+                        max_actions_per_account: actionCount
+                    })
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    showStatus('action-status', 
+                        `Bulk ${actionType} action completed! Total: ${data.total_actions}, Successful: ${data.successful_actions}, Failed: ${data.failed_actions}`, 
+                        'success'
+                    );
+                    
+                    // Update statistics
+                    document.getElementById('total-actions').textContent = data.total_actions;
+                    document.getElementById('successful-actions').textContent = data.successful_actions;
+                    document.getElementById('failed-actions').textContent = data.failed_actions;
+                } else {
+                    showStatus('action-status', `Bulk action failed: ${data.detail}`, 'error');
+                }
+            } catch (error) {
+                showStatus('action-status', `Error: ${error.message}`, 'error');
+            }
+        }
+
+        // Job management functions
+        async function createJob() {
+            const jobType = document.getElementById('job-type').value;
+            const videoUrl = document.getElementById('video-url').value;
+            const actionType = document.getElementById('action-type').value;
+            const content = document.getElementById('comment-content').value;
+
+            if (!videoUrl) {
+                showStatus('job-status', 'Please enter a video URL', 'error');
+                return;
+            }
+
+            try {
+                const response = await fetch(`${API_BASE}/jobs/`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${authToken}`
+                    },
+                    body: JSON.stringify({
+                        job_type: jobType,
+                        job_data: {
+                            action_type: actionType,
+                            target_urls: [videoUrl],
+                            content: actionType === 'comment' ? content : null
+                        }
+                    })
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    showStatus('job-status', `Job created successfully! Job ID: ${data.id}`, 'success');
+                    listJobs();
+                } else {
+                    showStatus('job-status', `Failed to create job: ${data.detail}`, 'error');
+                }
+            } catch (error) {
+                showStatus('job-status', `Error: ${error.message}`, 'error');
+            }
+        }
+
+        async function listJobs() {
+            try {
+                const response = await fetch(`${API_BASE}/jobs/`, {
+                    headers: {
+                        'Authorization': `Bearer ${authToken}`
+                    }
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    const jobsList = document.getElementById('jobs-list');
+                    if (data.length === 0) {
+                        jobsList.innerHTML = '<p>No active jobs found.</p>';
+                    } else {
+                        jobsList.innerHTML = data.map(job => `
+                            <div class="account-item">
+                                <span>${job.job_type}</span>
+                                <span style="color: ${getStatusColor(job.status)}">
+                                    ${job.status}
+                                </span>
+                            </div>
+                        `).join('');
+                    }
+                } else {
+                    showStatus('job-status', `Failed to load jobs: ${data.detail}`, 'error');
+                }
+            } catch (error) {
+                showStatus('job-status', `Error: ${error.message}`, 'error');
+            }
+        }
+
+        function getStatusColor(status) {
+            switch (status) {
+                case 'completed': return 'green';
+                case 'running': return 'blue';
+                case 'failed': return 'red';
+                case 'queued': return 'orange';
+                default: return 'gray';
+            }
+        }
+
+        // Event listeners
+        document.getElementById('action-type').addEventListener('change', toggleCommentField);
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('TikTok SMM Panel Interface loaded');
+            console.log('Make sure your FastAPI server is running on http://localhost:8000');
+        });
+    </script>
+</body>
+</html> 
